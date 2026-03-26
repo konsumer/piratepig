@@ -1,0 +1,18 @@
+{
+	"scripts" : {
+		"web:build": "openfl build html5",
+		"web:server": "npx -y live-server Export/html5/bin",
+		"web:watch": "npx -y nodemon -e hx,ttf,png,mp3,wav --exec 'npm run web:build' -w Source -w Assets",
+		"start": "npx -y npm-run-all -p web:watch web:server",
+
+		"android:build": "openfl build android",
+		"android:build:release": "openfl build android -release",
+		"android:test": "openfl test android",
+		"android:emulator": "openfl test android -emulator",
+
+		"ios:build": "openfl build ios",
+		"ios:build:release": "openfl build ios -release",
+		"ios:test": "openfl test ios",
+		"ios:simulator": "openfl test ios -simulator"
+	}
+}
